@@ -1,0 +1,49 @@
+-- ==========================================
+-- PRACTICE SECTION 1: SCALAR SUBQUERIES
+-- (Single value comparisons)
+-- ==========================================
+
+-- Q1. Find boats priced above the overall average
+-- Expected: Sunset Glory, Paradise
+-- Hint: Use (SELECT AVG(price_per_hour) FROM Boat)
+
+select b.boat_name ,b.price_per_hour
+from Boat b  
+where b.price_per_hour >(select AVG(price_per_hour) from Boat);
+
+-- Q2. Show sailors older than the average sailor age
+-- Expected: Lisa Ray (40), Chris Evans (38), Arjun Kumar (35)
+
+select s.sailor_name,s.age 
+from Sailor s 
+where s.age > (select AVG(age) from Sailor);
+
+-- Q3. List rentals with cost above the average rental cost
+-- Hint: Compare total_cost to average
+
+select total_cost   
+from Rental 
+where total_cost > (select AVG(total_cost) from Rental);
+
+-- Q4. Find the boat with the highest price (without using MAX directly in main query)
+-- Hint: WHERE price_per_hour = (SELECT MAX...)
+
+select boat_name ,price_per_hour 
+from Boat
+ORDER BY price_per_hour DESC
+limit 1;
+
+select boat_name ,price_per_hour
+from Boat
+where price_per_hour=(select Max(price_per_hour) from Boat);
+
+
+-- Q5. Show how much each boat's price differs from average
+-- Expected columns: boat_name, price_per_hour, avg_price, difference
+-- Hint: Use scalar subquery in SELECT clause
+
+select boat_name,price_per_hour,
+(select AVG(price_per_hour) from Boat ) as avg_price,
+ price_per_hour -(select AVG(price_per_hour) from Boat ) as difference
+from Boat;
+

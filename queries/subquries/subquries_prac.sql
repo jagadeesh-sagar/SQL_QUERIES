@@ -24,7 +24,12 @@ SELECT boat_name, price_per_hour,
 FROM Boat
 WHERE price_per_hour > (SELECT AVG(price_per_hour) FROM Boat);
 
+-- it is also a scalar subquery but only one . it first filters the scalar subquery then AVG of the results
+SELECT boat_name, price_per_hour,AVG(price_per_hour) AS av_price
+FROM Boat
+WHERE price_per_hour > (SELECT AVG(price_per_hour) FROM Boat);
 
+SELECT AVG(price_per_hour) FROM Boat;
 -- //////////////////////////////////////////////////////////////////
 
 -- - TYPE 2: COLUMN SUBQUERIES (with IN/NOT IN)
@@ -54,7 +59,7 @@ SELECT b.boat_name
 from Boat b 
 WHERE b.owner_id in (SELECT Owner.owner_id from Owner WHERE Owner.city='Mumbai');
 
--- - fast faster compared to COLUMN Subqueries (IN)
+-- - fast faster compared to COLUMN Subqueries (IN) (if it has a large no of rows)
 SELECT b.boat_name
 from Boat b 
 Left join Owner o on o.owner_id=b.owner_id  
@@ -152,6 +157,7 @@ WHERE b1.price_per_hour > (
 
 -- EXISTS - Checks EXISTENCE-> STOPS at first match, corelated supportss
 -- where as IN - compare values soo in Subquery SELECT return proper value to compare for IN ,Builds full list,non corelated
+
 -- Example: Sailors who have made rentals
 
 SELECT s.sailor_name
