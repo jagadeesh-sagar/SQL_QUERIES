@@ -166,40 +166,9 @@ WHERE EXISTS (
     SELECT 1 FROM Rental r WHERE r.sailor_id = s.sailor_id
 );
 
--- (or)
-
 SELECT s.sailor_name,s.sailor_id
 FROM Sailor s
 WHERE s.sailor_id in (
     SELECT s.sailor_id FROM Rental r WHERE r.sailor_id = s.sailor_id
 );
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 

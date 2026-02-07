@@ -1,0 +1,28 @@
+- ==========================================
+-- PRACTICE SECTION 4: CORRELATED SUBQUERIES
+-- (Subquery references outer query)
+-- ==========================================
+
+-- Q16. Find boats that are the most expensive among their type
+-- Example: Most expensive Yacht, most expensive Speedboat, etc.
+-- Hint: WHERE price = (SELECT MAX(price) WHERE type = outer.type)
+
+
+-- Q17. Show each boat with its total rental count
+-- Columns: boat_name, rental_count
+-- Hint: SELECT boat_name, (SELECT COUNT(*) FROM Rental WHERE...)
+
+
+-- Q18. List sailors with their total spending
+-- Columns: sailor_name, total_spent
+-- Hint: Scalar correlated subquery in SELECT
+
+
+-- Q19. Find boats that have been rented more times than average for their type
+-- Example: If Yachts average 1.5 rentals, show Yachts with 2+ rentals
+-- Hint: Correlated subquery comparing to same boat_type average
+
+
+-- Q20. Show owners with the count of their active boats (is_active = TRUE)
+-- Columns: owner_name, active_boat_count
+-- Hint: Correlated COUNT in SELECT clause

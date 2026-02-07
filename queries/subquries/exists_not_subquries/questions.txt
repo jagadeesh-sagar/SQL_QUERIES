@@ -1,0 +1,25 @@
+- ==========================================
+-- PRACTICE SECTION 5: EXISTS / NOT EXISTS
+-- (Checking existence only)
+-- ==========================================
+
+-- Q21. Find sailors who have made at least one rental (use EXISTS)
+-- Expected: All except Nina Patel
+
+
+-- Q22. Find boats that have NEVER been rented (use NOT EXISTS)
+-- Expected: Storm Chaser
+-- Note: This is SAFER than NOT IN for NULL handling!
+
+
+-- Q23. Find owners who have at least one boat docked at Gateway Marina
+-- Hint: EXISTS with chain - Owner -> Boat -> Boat_Marina
+
+
+-- Q24. List marinas that have boats which have been rented
+-- Hint: EXISTS (Boat_Marina -> Boat -> Rental)
+
+
+-- Q25. Find sailors who have rented from every owner that has boats
+-- This is HARD! (Relational Division problem)
+-- Hint: NOT EXISTS (owner who has boats that this sailor hasn't rented from)

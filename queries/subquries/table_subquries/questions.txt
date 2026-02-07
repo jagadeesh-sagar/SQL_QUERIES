@@ -1,0 +1,24 @@
+-- ==========================================
+-- PRACTICE SECTION 3: TABLE SUBQUERIES (FROM clause)
+-- (Derived tables / Inline views)
+-- ==========================================
+
+-- Q11. Get average rental cost per boat type, then show only types with avg > 10000
+-- Hint: Subquery in FROM with GROUP BY, then filter in outer query
+
+
+-- Q12. Find the top 3 sailors by total spending, then show their average age
+-- Hint: Subquery gets top 3 with spending, outer query calculates AVG(age)
+
+
+-- Q13. Show boat types and their count, but only for types with 2+ boats
+-- Hint: GROUP BY in subquery, filter in outer WHERE
+
+
+-- Q14. Create a summary: boats rented vs not rented
+-- Columns: rental_status ('Rented' or 'Never Rented'), boat_count
+-- Hint: UNION of two subqueries in FROM clause
+
+
+-- Q15. Find owners with above-average number of boats
+-- Hint: Subquery calculates boats per owner, outer query compares to average

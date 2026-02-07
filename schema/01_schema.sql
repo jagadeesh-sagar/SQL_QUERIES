@@ -129,3 +129,4 @@ INSERT INTO Boat_Marina (boat_id, marina_id, dock_number, docked_since) VALUES
 (6, 4, 'D-401', '2024-11-10'),
 (7, 1, 'A-103', '2025-01-05'),
 (8, 1, 'A-104', '2024-12-01');
+
