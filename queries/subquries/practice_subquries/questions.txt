@@ -1,0 +1,25 @@
+ ==========================================
+-- PRACTICE SECTION 6: MIXED ADVANCED
+-- (Combining multiple types)
+-- ==========================================
+
+-- Q26. Find boats owned by the owner with the most boats
+-- Hint: Scalar subquery to find max count, then IN to get owner_id
+
+
+-- Q27. Show sailors who have spent more than the average sailor's total spending
+-- Hint: Correlated subquery for each sailor's total, compare to scalar avg
+
+
+-- Q28. Find the most popular boat type (most total rentals)
+-- Hint: Subquery in FROM with GROUP BY, then ORDER BY + LIMIT
+
+
+-- Q29. List boats that cost more than all Speedboats
+-- Hint: WHERE price > (SELECT MAX(price) FROM Boat WHERE type = 'Speedboat')
+-- Alternative: WHERE price > ALL (SELECT price WHERE type = 'Speedboat')
+
+
+-- Q30. For each marina, show if it has any boats that have never been rented
+-- Columns: marina_name, has_unrented_boats (YES/NO)
+-- Hint: CASE with EXISTS checking for unrented boats

@@ -1,0 +1,41 @@
+- ==========================================
+-- QUICK REFERENCE GUIDE
+-- ==========================================
+
+/*
+┌────────────────────────────────────────────────────────────────────────┐
+│ SUBQUERY TYPE DECISION TREE                                             │
+├────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ Need to compare to a single value?                                      │
+│ └─→ SCALAR SUBQUERY: WHERE price > (SELECT AVG(price)...)              │
+│                                                                          │
+│ Need to check if value in a list?                                       │
+│ └─→ COLUMN SUBQUERY with IN: WHERE id IN (SELECT id...)                │
+│                                                                          │
+│ Just checking if related records exist?                                 │
+│ └─→ EXISTS: WHERE EXISTS (SELECT 1 FROM...)                            │
+│                                                                          │
+│ Need to use result as a table?                                          │
+│ └─→ TABLE SUBQUERY in FROM: FROM (SELECT...) AS alias                  │
+│                                                                          │
+│ Need per-row calculation based on that row?                             │
+│ └─→ CORRELATED: WHERE col > (SELECT AVG... WHERE outer.id = inner.id)  │
+│                                                                          │
+└────────────────────────────────────────────────────────────────────────┘
+
+PERFORMANCE TIPS:
+✅ Non-correlated subqueries: Execute ONCE (fast)
+⚠️  Correlated subqueries: Execute PER ROW (can be slow)
+✅ EXISTS is often faster than IN for large datasets
+✅ NOT EXISTS is safer than NOT IN (NULL handling)
+✅ JOIN is usually faster than correlated subquery if possible
+
+COMMON OPERATORS:
+- IN / NOT IN (list membership)
+- EXISTS / NOT EXISTS (existence check)
+- ALL (greater/less than ALL values)
+- ANY / SOME (greater/less than ANY value)
+- = (equals single value)
+- >, <, >=, <= (comparison to single value)
+*/
