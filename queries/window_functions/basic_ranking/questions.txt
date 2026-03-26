@@ -1,0 +1,47 @@
+
+-- ==========================================
+-- SECTION 1: BASIC RANKING (Q1-5)
+-- Learn: ROW_NUMBER, RANK, DENSE_RANK
+-- ==========================================
+
+-- Q1. Rank all boats by price (highest to lowest)
+-- Show: boat_name, price_per_hour, rank
+-- Use RANK() without PARTITION BY
+-- Expected: Paradise (1), Sunset Glory (2), Sea Breeze (3)...
+
+
+
+-- Q2. Assign a unique row number to each boat ordered by name
+-- Show: boat_name, row_number
+-- Use ROW_NUMBER()
+
+
+
+-- Q3. Rank boats by price within each boat type
+-- Show: boat_name, boat_type, price_per_hour, rank_in_type
+-- Use RANK() with PARTITION BY boat_type
+-- Expected: Paradise ranks 1 in Yachts, Storm Chaser ranks 1 in Speedboats
+
+
+
+-- Q4. Show difference between RANK() and DENSE_RANK()
+-- Create a scenario where two boats have same price
+-- Show: boat_name, price, rank, dense_rank
+-- (For testing, you can temporarily update prices to create ties)
+
+
+
+-- Q5. Find the top 2 most expensive boats in each category (TOP N per group pattern)
+-- Use ROW_NUMBER() with PARTITION BY, then filter WHERE row_num <= 2
+-- Hint: Use a CTE or subquery
+
+
+❌ This doesn't work:
+SELECT *, ROW_NUMBER() OVER (...) AS row_num
+FROM Boat
+WHERE row_num <= 2;  -- Error! Can't use window function in WHERE
+
+✅ Must use CTE or subquery:
+WITH ... -- Calculate row_num
+SELECT * WHERE row_num <= 2;  -- Now it works!
+Remember: Window functions calculate AFTER WHERE clause, so you need a CTE/subquery to filter on them! 🎯

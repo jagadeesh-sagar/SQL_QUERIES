@@ -1,0 +1,24 @@
+==========================================
+-- PRACTICE SECTION 7: EXPERT LEVEL
+-- (Real-world complex scenarios)
+-- ==========================================
+
+-- Q31. Find sailors who have rented boats from at least 3 different marinas
+-- Hint: Correlated subquery counting DISTINCT marinas
+
+
+-- Q32. Show boats that have earned more than their owner's average boat earnings
+-- Hint: Correlated subquery comparing boat's earnings to same owner's avg
+
+
+-- Q33. Find the 2nd most expensive boat in each category
+-- Hint: Correlated subquery counting boats more expensive in same type
+
+
+-- Q34. List owners whose cheapest boat is more expensive than some owner's most expensive boat
+-- Hint: WHERE (SELECT MIN...) > (SELECT MAX... WHERE owner != current)
+
+
+-- Q35. Find sailors who have rented every boat type that exists
+-- Hint: NOT EXISTS (boat type that sailor hasn't rented)
+

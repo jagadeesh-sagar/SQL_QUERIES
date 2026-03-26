@@ -1,0 +1,71 @@
+- ==========================================
+-- PRACTICE SECTION 1: BASIC CTEs
+-- Converting Simple Subqueries
+-- ==========================================
+
+-- Q1. Find boats priced above the average price
+-- Convert this subquery to CTE:
+/*
+SELECT boat_name, price_per_hour
+FROM Boat
+WHERE price_per_hour > (SELECT AVG(price_per_hour) FROM Boat);
+*/
+-- YOUR ANSWER: Use a CTE named AvgPrice
+
+
+
+-- Q2. List sailors who have made rentals
+-- Convert this to CTE:
+/*
+SELECT sailor_name
+FROM Sailor
+WHERE sailor_id IN (SELECT sailor_id FROM Rental);
+*/
+-- YOUR ANSWER: Use a CTE named SailorsWithRentals
+
+
+
+-- Q3. Show boat types with their average price, only types with avg > 3000
+-- Convert subquery in FROM to CTE
+-- YOUR ANSWER: Use a CTE named TypeStats
+
+
+
+-- Q4. Find owners who own multiple boats
+-- Convert to CTE
+-- YOUR ANSWER: Use a CTE named BoatCounts
+
+
+
+-- Q5. List boats from owners in Mumbai
+-- Convert nested subquery to CTE
+-- YOUR ANSWER: Use a CTE named MumbaiOwnerIds
+
+ ==========================================
+-- PRACTICE SECTION 2: MULTIPLE CTEs
+-- Chaining Multiple Steps
+-- ==========================================
+
+-- Q6. Show boats that earned more than their owner's average
+-- Use 2 CTEs: BoatEarnings and OwnerAverages
+-- This is Q32 from before - now make it cleaner with CTEs!
+
+
+
+-- Q7. Find the most popular boat type (most rentals) with details
+-- Use 2 CTEs: TypeRentalCounts and MaxRentalType
+
+
+
+-- Q8. Show sailors who spent more than average
+-- Use 2 CTEs: SailorSpending and AvgSpending
+
+
+
+-- Q9. Find boats at Gateway Marina that have been rented
+-- Use 3 CTEs: GatewayBoats, RentedBoats, Result
+
+
+
+-- Q10. Show owners with their boat count and total boat earnings
+-- Use 2 CTEs: BoatEarnings and OwnerStats

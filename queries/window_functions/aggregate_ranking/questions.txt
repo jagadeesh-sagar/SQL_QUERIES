@@ -1,0 +1,33 @@
+- ==========================================
+-- SECTION 2: PARTITION BY BASICS (Q6-10)
+-- Learn: Using PARTITION BY with aggregates
+-- ==========================================
+
+-- Q6. Show each boat with its type's average price
+-- Show: boat_name, boat_type, price_per_hour, type_avg_price, difference
+-- Use AVG() OVER (PARTITION BY boat_type)
+-- This replaces your Q16 correlated subquery!
+
+
+
+-- Q7. Show each rental with the total rentals for that boat
+-- Show: rental_id, boat_name, rental_count_for_boat
+-- Use COUNT() OVER (PARTITION BY boat_id)
+
+
+
+-- Q8. Show each sailor with their percentage of total spending
+-- Show: sailor_name, their_spending, total_all_sailors, percentage
+-- Use SUM() OVER () for total, SUM() OVER (PARTITION BY sailor_id) for individual
+
+
+
+-- Q9. Show each boat type with count and percentage of total boats
+-- Show: boat_type, type_count, total_boats, percentage
+-- Use COUNT() OVER (PARTITION BY boat_type) and COUNT() OVER ()
+
+
+
+-- Q10. For each rental, show the boat's average rental cost
+-- Show: rental_id, boat_name, this_rental_cost, boat_avg_cost
+-- Use AVG() OVER (PARTITION BY boat_id)

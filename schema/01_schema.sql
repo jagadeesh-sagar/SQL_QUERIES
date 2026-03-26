@@ -2,6 +2,8 @@
 -- BOAT RENTAL DATABASE SCHEMA
 -- ==========================================
 
+
+-- DROP DATABASE IF EXISTS BoatDB;
 CREATE DATABASE IF NOT EXISTS BoatDB;
 USE BoatDB;
 
@@ -14,6 +16,7 @@ CREATE TABLE Owner (
     email VARCHAR(100),
     city VARCHAR(50)
 );
+
 
 -- Table 2: Boats
 CREATE TABLE Boat (

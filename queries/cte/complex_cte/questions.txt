@@ -1,0 +1,40 @@
+==========================================
+-- PRACTICE SECTION 3: COMPLEX ANALYTICS
+-- Real-World Scenarios
+-- ==========================================
+
+-- Q11. Create a rental summary report with:
+-- - Total rentals per boat type
+-- - Average cost per type
+-- - Percentage of total rentals
+-- Use 2 CTEs: TypeStats and TotalRentals
+
+
+
+-- Q12. Find sailors who have rented boats from multiple marinas
+-- Use 3 CTEs: BoatMarinas, SailorMarinas, Result
+-- (Count distinct marinas per sailor)
+
+
+
+-- Q13. Owner performance report:
+-- - Owner name
+-- - Number of boats
+-- - Total earnings
+-- - Average earnings per boat
+-- Use 2 CTEs: BoatEarnings and OwnerReport
+
+
+
+-- Q14. Boat utilization report:
+-- - Boat name
+-- - Total rentals
+-- - Total earnings
+-- - Average earnings per rental
+-- Use 1 CTE: RentalStats
+
+
+
+-- Q15. Find marinas with above-average boat occupancy
+-- Use 2 CTEs: MarinaBoatCounts and AvgBoatCount
+
