@@ -1,0 +1,37 @@
+-- ==========================================
+-- SECTION 4: LAG and LEAD (Q16-20)
+-- Learn: Accessing previous/next rows
+-- ==========================================
+
+-- Q16. Compare each rental to the previous rental
+-- Show: rental_date, total_cost, previous_cost, change
+-- Use LAG(total_cost) OVER (ORDER BY rental_date)
+
+
+
+-- Q17. Show month-over-month growth in rental income
+-- Group by month first, then use LAG
+-- Hint: Use DATE_FORMAT or MONTH/YEAR
+-- Show: month, monthly_income, previous_month_income, growth_percentage
+
+
+
+-- Q18. For each boat, show time between rentals
+-- Show: boat_name, rental_date, previous_rental_date, days_between
+-- Use LAG(rental_date) OVER (PARTITION BY boat_id ORDER BY rental_date)
+-- Use DATEDIFF to calculate days
+
+
+
+-- Q19. Show each sailor's spending trend
+-- Show: sailor_name, rental_date, amount, previous_amount, spending_trend
+-- Use LAG and CASE to show 'Increasing', 'Decreasing', 'First'
+-- Use PARTITION BY sailor_id
+
+
+
+-- Q20. Find sailors who increased spending on consecutive rentals
+-- Use LAG to compare, filter WHERE current > previous
+-- Show: sailor_name, rental_date, current_cost, previous_cost
+
+

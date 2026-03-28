@@ -1,0 +1,34 @@
+--SECTION 3: RUNNING TOTALS (Q11-15)
+-- Learn: ORDER BY in window functions
+-- ==========================================
+
+-- Q11. Show cumulative rental income by date
+-- Show: rental_date, daily_income, cumulative_income
+-- Use SUM() OVER (ORDER BY rental_date)
+-- This shows "total income so far"
+
+
+
+-- Q12. Show running count of rentals over time
+-- Show: rental_date, rental_id, rental_number
+-- Use ROW_NUMBER() OVER (ORDER BY rental_date)
+
+
+
+-- Q13. Show cumulative rentals per boat over time
+-- Show: boat_name, rental_date, rental_number_for_this_boat
+-- Use ROW_NUMBER() OVER (PARTITION BY boat_id ORDER BY rental_date)
+
+
+
+-- Q14. Calculate running average of rental costs
+-- Show: rental_date, total_cost, running_average
+-- Use AVG() OVER (ORDER BY rental_date)
+
+
+
+-- Q15. Show cumulative earnings per owner over time
+-- Show: owner_name, rental_date, this_rental, owner_cumulative_earnings
+-- Hint: Join Owner -> Boat -> Rental
+-- Use SUM() OVER (PARTITION BY owner_id ORDER BY rental_date)
+

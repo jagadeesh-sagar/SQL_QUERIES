@@ -106,11 +106,11 @@ INSERT INTO Sailor (sailor_name, experience_level, license_number, age) VALUES
 -- Insert Rentals
 INSERT INTO Rental (boat_id, sailor_id, rental_date, duration_hours, total_cost, status) VALUES
 (1, 1, '2025-01-05', 4, 20000.00, 'Completed'),
-(2, 2, '2025-01-06', 2, 6000.00, 'Completed'),
-(3, 1, '2025-01-07', 3, 7500.00, 'Completed'),
-(4, 3, '2025-01-08', 5, 17500.00, 'Active'),
-(5, 4, '2025-01-08', 6, 36000.00, 'Active'),
-(1, 5, '2025-01-09', 3, 15000.00, 'Completed'),
+(2, 2, '2025-02-06', 2, 6000.00, 'Completed'),
+(3, 1, '2025-03-07', 3, 7500.00, 'Completed'),
+(4, 3, '2025-03-08', 5, 17500.00, 'Active'),
+(5, 4, '2025-04-08', 6, 36000.00, 'Active'),
+(1, 5, '2025-04-09', 3, 15000.00, 'Completed'),
 (6, 2, '2025-01-09', 4, 8000.00, 'Cancelled'),
 (8, 7, '2025-01-10', 2, 16000.00, 'Active');
 -- Note: boat_id 7 (Storm Chaser) has never been rented
