@@ -112,6 +112,7 @@ INSERT INTO Rental (boat_id, sailor_id, rental_date, duration_hours, total_cost,
 (5, 4, '2025-04-08', 6, 36000.00, 'Active'),
 (1, 5, '2025-04-09', 3, 15000.00, 'Completed'),
 (6, 2, '2025-01-09', 4, 8000.00, 'Cancelled'),
+(1, 1, '2025-01-09', 4, 8000.00, 'Cancelled'),
 (8, 7, '2025-01-10', 2, 16000.00, 'Active');
 -- Note: boat_id 7 (Storm Chaser) has never been rented
 

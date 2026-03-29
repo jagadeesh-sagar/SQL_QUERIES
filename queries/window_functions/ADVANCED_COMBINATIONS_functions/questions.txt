@@ -1,0 +1,68 @@
+========================================
+-- SECTION 5: ADVANCED COMBINATIONS (Q21-25)
+-- Learn: Combining multiple window functions
+-- ==========================================
+
+-- Q21. Create a "rental leaderboard"
+-- Show: sailor_name, total_spent, rank, percentile
+-- Use RANK() for rank, NTILE(4) for quartiles
+-- Order by total spending
+
+
+
+-- Q22. Find boats performing above their type's median
+-- Show: boat_name, boat_type, earnings, type_median
+-- Use PERCENTILE_CONT or calculate median with NTILE
+-- Advanced: Median requires creative window function use!
+
+
+
+-- Q23. Show "best month" for each boat
+-- For each boat, find the month with highest rental income
+-- Use window functions to calculate monthly totals, then rank
+-- Show: boat_name, month, monthly_income, rank_for_boat
+
+
+
+-- Q24. Calculate moving average of rental prices (3-rental window)
+-- Show: rental_date, total_cost, moving_avg_last_3
+-- Use AVG() OVER (ORDER BY rental_date ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)
+-- This is FRAME specification (advanced!)
+
+
+
+-- Q25. Create a complete performance dashboard for boats
+-- Show: boat_name, total_rentals, total_earnings, 
+--       rank_by_earnings, percentile, avg_per_rental,
+--       earnings_vs_type_avg, percentage_of_all_earnings
+-- Use multiple window functions in one query!
+
+
+////////// Topics to cover ////////////////////
+1.PERCENTILE_CONT
+2.PERCENTILE_DISC
+3.PERCENT_RANK
+4.CUME_DIST
+5.ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)
+-- This is FRAME specification (advanced!)
+
+///////////////////// mistakes///////////////
+
+❌ Your earlier mistake
+Raw rows
+↓
+Window functions (duplicates remain)
+↓
+GROUP BY ❌ (confusion)
+✅ Correct flow
+Raw rows
+↓
+GROUP BY (compress data)
+↓
+Window functions (analyze)
+
+⚡ Simple analogy
+GROUP BY = summarize data
+WINDOW = analyze summarized data
+
+👉 Don’t analyze before summarizing
