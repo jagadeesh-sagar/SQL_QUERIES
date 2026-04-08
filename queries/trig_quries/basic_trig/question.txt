@@ -1,0 +1,5 @@
+Q1. Create an AFTER INSERT trigger on Rental that automatically inserts a log into Rental_Log with action = 'NEW RENTAL' and current timestamp.
+
+Q2. Create a BEFORE INSERT trigger on Sailor that converts experience_level to uppercase before saving. (hint: use SET NEW.experience_level = UPPER(...))
+
+Q3. Create a BEFORE DELETE trigger on Boat that raises an error with message 'Cannot delete a boat directly' to prevent any deletion.

@@ -3,7 +3,7 @@
 -- ==========================================
 
 
--- DROP DATABASE IF EXISTS BoatDB;
+DROP DATABASE IF EXISTS BoatDB;
 CREATE DATABASE IF NOT EXISTS BoatDB;
 USE BoatDB;
 
@@ -70,6 +70,16 @@ CREATE TABLE Boat_Marina (
     FOREIGN KEY (marina_id) REFERENCES Marina(marina_id) ON DELETE CASCADE
 );
 
+-- triggers
+CREATE TABLE Rental_Log (
+    log_id INT AUTO_INCREMENT PRIMARY KEY,
+    rental_id INT,
+    boat_id INT,
+    sailor_id INT,
+    action VARCHAR(20),
+    new_action VARCHAR(20),
+    action_time DATETIME
+);
 -- ==========================================
 -- INSERTING SAMPLE DATA
 -- ==========================================

@@ -1,0 +1,6 @@
+
+🟡 Intermediate
+Q4. Create a BEFORE INSERT trigger on Rental that auto-calculates total_cost using price_per_hour × duration_hours from the Boat table — even if the user passes a wrong value.
+Q5. Create an AFTER UPDATE trigger on Rental that logs into Rental_Log only when status changes (old vs new), capturing both old and new status in the log. (you'll need to alter Rental_Log to add old_status, new_status columns)
+Q6. Create a BEFORE UPDATE trigger on Boat that prevents price_per_hour from being decreased (can only increase or stay same).
+
